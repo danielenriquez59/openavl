@@ -2,7 +2,9 @@
 
 A Python port of [AVL (Athena Vortex Lattice)](https://web.mit.edu/drela/Public/web/avl/), Mark Drela's widely-used Fortran aerodynamics solver. OpenAVL matches Fortran AVL 3.52 to about 1e-8, apart from a few AVL bugs it fixes (listed in the user manual). It uses Python and NumPy, making it scriptable, testable, and composable with the broader scientific Python ecosystem.
 
-[Try the OpenAVL app here](https://openavl-production.up.railway.app/)
+**[Try the OpenAVL web app](https://openavl.up.railway.app/)**: load an `.avl` model, run the solver, and view 3D geometry and results in your browser, with nothing to install.
+
+**Automatic differentiation with JAX:** the optional `openavl.jax` backend gives exact gradients of CL, CD, Cm and the other coefficients with respect to flight conditions, controls and geometry. You can feed those gradients straight into gradient-based optimizers (SciPy, OpenMDAO) for wing shape design, trim studies or multidisciplinary optimization, without finite-difference noise or the cost of one extra solve per design variable. See [JAX Automatic Differentiation](#jax-automatic-differentiation).
 
 ## What It Does
 
@@ -16,6 +18,7 @@ OpenAVL solves the **vortex lattice method (VLM)** to compute aerodynamic forces
 - Multi-surface configurations: wings, tails, fins, fuselage bodies, control surfaces
 - **Geometry API** — build aircraft programmatically (`Aircraft`, `Wing`, `Section`) without `.avl` files
 - **Sectional CLmax capping** — approximate stall onset by limiting peak strip lift (Geometry API only)
+- **JAX automatic differentiation** (optional `[jax]` extra): gradients and Jacobians for gradient-based optimization, with OpenMDAO wrappers
 - Prandtl-Glauert compressibility correction
 - CD(CL) viscous drag polars
 - **3D geometry preview**, **spanwise lift distribution**, and **Cp** plots via `AVLSolver.plot_aircraft()`, `plot_lift_distribution()`, and `plot_cp()`
@@ -85,7 +88,7 @@ are piecewise smooth and should be checked away from those transitions.
 
 ## Running the Web GUI Locally
 
-OpenAVL ships a browser-based GUI for loading `.avl` models, editing flight conditions, running the solver, and viewing 3D geometry and results. It wraps the core NumPy solver with a FastAPI backend and is optional — not installed with the base package.
+A hosted version runs at <https://openavl.up.railway.app/>. OpenAVL also ships a browser-based GUI for loading `.avl` models, editing flight conditions, running the solver, and viewing 3D geometry and results. It wraps the core NumPy solver with a FastAPI backend and is optional — not installed with the base package.
 
 ```bash
 pip install "openavl[web]"
